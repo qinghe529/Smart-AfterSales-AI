@@ -1,0 +1,18 @@
+{
+  "return_refund_policy.md": {
+    "doc_id": "return-policy-2026",
+    "doc_title": "2026年退换退款政策",
+    "category": "return_refund",
+    "version": "2026.1",
+    "effective_date": "2026-01-01",
+    "status": "active"
+  },
+  "expired_return_policy.md": {
+    "doc_id": "return-policy-2025",
+    "doc_title": "2025年旧版退换政策",
+    "category": "return_refund",
+    "version": "2025.1",
+    "effective_date": "2025-01-01",
+    "status": "expired"
+  }
+}

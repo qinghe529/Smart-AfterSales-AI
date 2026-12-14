@@ -1,0 +1,108 @@
+{
+  "summary": {
+    "case_count": 3,
+    "route_pass_rate": 1.0,
+    "answer_present_rate": 1.0,
+    "citation_pass_rate": 1.0,
+    "handoff_pass_rate": 1.0,
+    "total_elapsed_seconds": 24.25
+  },
+  "cases": [
+    {
+      "id": "AS-017",
+      "level": "complex",
+      "query": "那运费谁出？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "退货运费",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9984303116798401
+        },
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "质量问题退货",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.3064129948616028
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "无法确定运费由谁承担，需人工处理。\n\n原因：  \n- 订单事实缺失，无法确认订单状态、是否已发货、是否已完成退货、是否为质量问题或七天无理由退货等关键前提；  \n- 售后资料中明确区分了两种情形的运费责任：  \n  • 若属**质量问题退货**，且经售后审核确认，则运费由商家承担（引用[1]）；  \n  • 若属**七天无理由退货**，则寄回运费默认由消费者承担，除非商品页面或活动规则另有承诺（引用[1]）。  \n- 但用户未提供订单号、退货原因、是否已提交售后申请、是否已通过审核等必要信息，无法判断适用哪种情形；  \n- 同时，“质量问题退货”条款要求用户提供故障描述及证明材料（引用[2]），当前无任何证据支持该主张。\n\n因此，依据现有信息无法判定运费责任方，需转人工核实订单背景与售后申请状态。\n\n实际使用的引用标题和章节：  \n- 《2026年退换退款政策》/ 退货运费  \n- 《2026年退换退款政策》/ 质量问题退货",
+      "elapsed_seconds": 19.026
+    },
+    {
+      "id": "AS-018",
+      "level": "complex",
+      "query": "那什么时候能到？",
+      "expected_route": "order_rag",
+      "actual_route": "order_rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "logistics-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "logistics-policy-2026",
+          "title": "2026年物流与配送政策",
+          "section": "物流异常",
+          "category": "logistics",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.43255382776260376
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "目前无法确定具体送达时间。  \n订单状态为“运输中”，物流单号 SF100000002 由示例物流承运，已发出5天，但系统未显示最新物流节点或预计到达时间。根据《2026年物流与配送政策／物流异常》规定，物流超过预计时效且近期无更新时，可提交运单核查；但客服仅能反馈系统当前显示的物流状态，不得编造节点或承诺具体到达日期。\n\n建议：您可自行通过物流官网或APP用单号 SF100000002 查询实时轨迹；若连续48小时无物流更新，可提交运单核查申请。\n\n引用标题和章节：  \n- 2026年物流与配送政策 / 物流异常",
+      "elapsed_seconds": 5.162
+    },
+    {
+      "id": "AS-020",
+      "level": "complex",
+      "query": "我之前看你们直播间说耳机终身免费换新，现在客服又说只有一年保修，到底哪个算数？我已经跑了三次售后了，今天必须给我一个准话。",
+      "expected_route": "handoff",
+      "actual_route": "handoff",
+      "expected_need_human": true,
+      "actual_need_human": true,
+      "handoff_reason": "用户描述与售后政策存在无法自动确认的冲突",
+      "expected_doc_ids": [
+        "return-policy-2026",
+        "warranty-policy-2026"
+      ],
+      "actual_citations": [],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "这个问题需要人工客服进一步处理。我已记录您的诉求，请通过人工客服入口继续沟通。",
+      "elapsed_seconds": 0.062
+    }
+  ]
+}

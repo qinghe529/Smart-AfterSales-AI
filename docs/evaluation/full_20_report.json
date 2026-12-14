@@ -1,0 +1,638 @@
+{
+  "summary": {
+    "case_count": 20,
+    "route_pass_rate": 1.0,
+    "answer_present_rate": 1.0,
+    "citation_pass_rate": 1.0,
+    "handoff_pass_rate": 1.0,
+    "total_elapsed_seconds": 118.991,
+    "note": "AS-017/018/020 merged from focused reruns after multi-turn history fix."
+  },
+  "cases": [
+    {
+      "id": "AS-001",
+      "level": "simple",
+      "query": "你好",
+      "expected_route": "greeting",
+      "actual_route": "greeting",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [],
+      "actual_citations": [],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "你好，我是 Smart AfterSales AI，有什么售后问题可以帮您？",
+      "elapsed_seconds": 0.103
+    },
+    {
+      "id": "AS-002",
+      "level": "simple",
+      "query": "商品没拆封，可以七天无理由退货吗？",
+      "expected_route": "faq",
+      "actual_route": "faq",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [],
+      "actual_citations": [],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "商品签收后七天内保持完好且不影响二次销售，可以申请无理由退货。",
+      "elapsed_seconds": 0.047
+    },
+    {
+      "id": "AS-003",
+      "level": "simple",
+      "query": "一般下单后多久发货？",
+      "expected_route": "faq",
+      "actual_route": "faq",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [],
+      "actual_citations": [],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "现货商品通常在付款后48小时内发货，预售商品以商品页面说明为准。",
+      "elapsed_seconds": 0.046
+    },
+    {
+      "id": "AS-004",
+      "level": "simple",
+      "query": "发票抬头填错了可以重开吗？",
+      "expected_route": "faq",
+      "actual_route": "faq",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [],
+      "actual_citations": [],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "可以。请在订单售后页面提交正确抬头和税号，原发票作废后重新开具。",
+      "elapsed_seconds": 0.045
+    },
+    {
+      "id": "AS-005",
+      "level": "simple",
+      "query": "耳机保修期是多长时间？",
+      "expected_route": "faq",
+      "actual_route": "faq",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [],
+      "actual_citations": [],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "蓝牙耳机整机保修期为一年，具体以商品随附保修卡和当前保修政策为准。",
+      "elapsed_seconds": 0.047
+    },
+    {
+      "id": "AS-006",
+      "level": "simple",
+      "query": "商品质量问题退货需要提供哪些凭证？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "质量问题退货",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9972063899040222
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "结论：需提供订单号、故障描述、能证明问题的照片或视频；必要时还需品牌售后或第三方检测凭证。\n\n步骤：\n1. 提交订单号；\n2. 描述具体故障（如性能故障、破损、与页面描述明显不符）；\n3. 上传能清晰反映问题的照片或视频；\n4. 若平台进一步要求，需补充品牌官方售后出具的检测报告或具备资质的第三方检测机构出具的检测凭证。\n\n说明：因当前无订单事实，无法核验具体订单状态或是否已提交申请；若用户尚未提交申请，需按上述步骤发起；若已提交但被要求补证，应按平台通知补充对应凭证。\n\n引用标题和章节：  \n- 2026年退换退款政策 / 质量问题退货",
+      "elapsed_seconds": 17.055
+    },
+    {
+      "id": "AS-007",
+      "level": "simple",
+      "query": "运输中商品破损应该怎么处理？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "logistics-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "logistics-policy-2026",
+          "title": "2026年物流与配送政策",
+          "section": "运输中商品破损",
+          "category": "logistics",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9988545179367065
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "结论：需根据签收状态分情况处理——签收前外包装明显破损可拒收；已签收则须保留外包装、商品及物流面单，并提交照片或视频申请破损处理。\n\n必要步骤：  \n1. 若尚未签收，且发现外包装明显破损，请当场拒收，并立即联系售后；  \n2. 若已完成签收，则必须完整保留：  \n　　- 原始外包装（含所有破损部位）；  \n　　- 商品本体（未擅自拆解或丢弃）；  \n　　- 物流面单（含快递单号、承运方信息）；  \n3. 通过官方渠道提交清晰照片或视频（需同时体现外包装破损、商品状态及面单信息），发起破损处理申请。\n\n说明：因当前无订单事实，无法判断该订单是否已签收、是否留存凭证等具体状态，若用户无法提供所需凭证或对处理结果有异议，需转人工进一步核实。\n\n引用标题和章节：  \n- 2026年物流与配送政策 / 运输中商品破损",
+      "elapsed_seconds": 6.865
+    },
+    {
+      "id": "AS-008",
+      "level": "simple",
+      "query": "偏远地区需要补运费吗？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "logistics-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "logistics-policy-2026",
+          "title": "2026年物流与配送政策",
+          "section": "偏远地区",
+          "category": "logistics",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9860672354698181
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "需要补运费，具体以下单前页面展示的可选配送方式和费用为准；未在下单页面明确展示包邮承诺的，不视为包邮。\n\n步骤：  \n1. 用户需回顾下单时的商品详情页或结算页，确认当时是否显示“包邮”或明确免除偏远地区运费；  \n2. 若页面未展示包邮信息，或明确列出了额外运费，则需按页面提示补缴；  \n3. 如页面信息不清晰或存在矛盾，建议联系人工客服核实订单实际计费情况。\n\n说明：因当前无具体订单事实（如订单号、下单时间、页面截图等），无法判断该笔订单下单时页面是否展示包邮承诺，故无法确认是否实际需补运费。依据政策，是否补运费取决于下单前页面展示内容，而非地区本身绝对判定。\n\n引用标题和章节：  \n- 《2026年物流与配送政策》/ 偏远地区",
+      "elapsed_seconds": 5.863
+    },
+    {
+      "id": "AS-009",
+      "level": "simple",
+      "query": "退款原路退回需要多久？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "退款到账",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.6833305954933167
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "退款原路退回的具体到账时间无法确定，需以退款页显示的处理状态为准。\n\n步骤：  \n1. 确认退款已审核通过（该状态需在订单系统或退款页中查看）；  \n2. 登录订单/退款页面，查看实时处理状态及预计到账提示；  \n3. 若退款页未显示明确时间，且用户对到账延迟有疑虑，建议转人工进一步核查支付渠道侧情况。\n\n说明：售后资料[1]明确指出“银行卡、第三方支付渠道的实际到账时间可能不同”，且“客服不得承诺未经系统确认的具体到账时间”。当前无订单事实，无法判断是否已审核通过，亦无支付渠道类型等必要信息，故无法给出具体时效。\n\n引用标题和章节：  \n- 2026年退换退款政策 / 退款到账",
+      "elapsed_seconds": 5.204
+    },
+    {
+      "id": "AS-010",
+      "level": "simple",
+      "query": "蓝牙耳机怎么恢复出厂设置？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "earphone-manual-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "earphone-manual-2026",
+          "title": "蓝牙耳机使用手册",
+          "section": "恢复出厂设置",
+          "category": "product_usage",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9970049262046814
+        },
+        {
+          "doc_id": "earphone-manual-2026",
+          "title": "蓝牙耳机使用手册",
+          "section": "蓝牙连接",
+          "category": "product_usage",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.8040208220481873
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "结论：可按《蓝牙耳机使用手册》执行恢复出厂设置操作。\n\n必要步骤：\n1. 将耳机放入充电盒，并保持充电盒盖子打开；\n2. 长按充电盒上的功能键10秒；\n3. 待指示灯开始快速闪烁，即表示恢复出厂设置完成；\n4. 在手机蓝牙设置中，删除该耳机设备记录；\n5. 重新在手机蓝牙列表中搜索并连接耳机（如需配对，参考“蓝牙连接”章节操作）。\n\n引用标题和章节：\n- 《蓝牙耳机使用手册》/ 恢复出厂设置  \n- 《蓝牙耳机使用手册》/ 蓝牙连接",
+      "elapsed_seconds": 4.794
+    },
+    {
+      "id": "AS-011",
+      "level": "complex",
+      "query": "质量问题退货时，退货运费谁承担、退款多久到账、需要哪些检测凭证？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "退货运费",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9983314871788025
+        },
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "质量问题退货",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9965057373046875
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "结论：质量问题退货经售后审核确认后，退货运费由商家承担；退款到账时间未在售后资料中说明；需提供订单号、故障描述及能证明问题的照片或视频，必要时需提供品牌售后或第三方检测凭证。\n\n必要步骤：  \n1. 提交订单号、详细故障描述；  \n2. 上传能清晰证明质量问题的照片或视频；  \n3. 若平台审核认为证据不足，需按要求补充品牌官方售后检测报告或具备资质的第三方检测凭证；  \n4. 待售后审核确认属质量问题后，运费由商家承担（无需消费者垫付或报销）。\n\n说明：  \n- 退货运费承担方依据[1]明确为“商家承担”；  \n- 退款到账时间在提供的售后资料中无任何约定，无法作答；  \n- 检测凭证要求依据[2]，仅规定“必要时，平台可要求提供品牌售后或第三方检测凭证”，未限定必须提供，也未定义“必要”的具体情形，故以平台审核判断为准。\n\n需要人工处理的情况：因当前无订单事实，无法核实是否已提交订单号及有效凭证；且退款时效缺失，涉及资金预期，建议转人工进一步确认。\n\n引用标题和章节：  \n- 《2026年退换退款政策》/ 退货运费  \n- 《2026年退换退款政策》/ 质量问题退货",
+      "elapsed_seconds": 10.941
+    },
+    {
+      "id": "AS-012",
+      "level": "complex",
+      "query": "保修期内换新和七天无理由退货有什么区别，发票需要一起寄回吗？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "invoice-policy-2026",
+        "return-policy-2026",
+        "warranty-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "warranty-policy-2026",
+          "title": "2026年商品保修政策",
+          "section": "超过七天",
+          "category": "warranty",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9842326641082764
+        },
+        {
+          "doc_id": "warranty-policy-2026",
+          "title": "2026年商品保修政策",
+          "section": "换新规则",
+          "category": "warranty",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9929403066635132
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "结论：七天无理由退货与保修期内换新适用条件、依据政策及寄回要求均不同；发票是否需寄回，售后资料未作规定，需人工确认。\n\n步骤：\n1. 七天无理由退货仅适用于签收后7日内，且不以质量问题为前提（但订单事实缺失，无法判断是否在期限内）；\n2. 保修期内换新仅适用于确认属于质量问题的情形，且须在保修期内（依据[1]“超过七天”节：七天后普通无理由退货不适用，但质量问题仍可申请换新）；\n3. 换新需退回故障商品，配件和赠品是否寄回“以售后审核页面为准”（依据[2]“换新规则”）；\n4. 关于发票是否需要一并寄回，当前售后资料中无任何条款提及发票处理要求，既未规定必须寄回，也未豁免该要求。\n\n因资料未覆盖发票寄回规则，且订单事实缺失（无法核实签收时间、是否在保修期、是否已判定质量问题），该问题存在政策空白与事实缺位双重不确定性。\n\n需人工处理。\n\n引用标题和章节：\n- 2026年商品保修政策 / 超过七天  \n- 2026年商品保修政策 / 换新规则",
+      "elapsed_seconds": 9.867
+    },
+    {
+      "id": "AS-013",
+      "level": "complex",
+      "query": "商品换货时如果没有库存，能否换同价位商品、差价怎么处理、多久完成？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "无库存换货",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9980560541152954
+        },
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "换货时效",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9773283004760742
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "结论：可以换同价位商品，差价多退少补；换货完成时间取决于验收或检测结果，最迟在验收完成后三个工作日内重新发货。\n\n必要步骤：  \n1. 提交换货申请并寄回原商品；  \n2. 审核通过后，系统或客服会确认目标换货商品库存情况；  \n3. 若目标商品无库存，则提供同价位可选商品清单供用户重新选择；  \n4. 选定替代商品后，系统按实际价格结算差价（多退少补）；  \n5. 待退回商品验收完成（或检测完成），三个工作日内安排新商品发货。\n\n说明：  \n- “无库存换货”政策明确允许在同价位商品中重新选择，并规定差价多退少补（引用[1]）；  \n- “换货时效”规定发货时限为“收到退回商品并完成验收后的三个工作日内”，检测类商品以检测完成时间为准（引用[2]）；  \n- 但当前无订单事实，无法确认该订单是否已提交换货、是否完成退回、是否涉及检测等关键状态，因此无法判断当前处于哪一环节，也无法承诺具体完成日期。\n\n需要人工处理：因缺少订单事实（如换货申请是否已提交、退回是否完成、是否需检测等），无法核实当前进度及预计完成时间。\n\n引用标题和章节：  \n- 《2026年退换退款政策》/ 无库存换货  \n- 《2026年退换退款政策》/ 换货时效",
+      "elapsed_seconds": 11.052
+    },
+    {
+      "id": "AS-014",
+      "level": "complex",
+      "query": "订单 SA20261105001 的耳机用了三天左耳没声音，可以退货吗？",
+      "expected_route": "order_rag",
+      "actual_route": "order_rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "换货时效",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.6088441014289856
+        },
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "质量问题退货",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.5387207269668579
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "可以申请质量问题退货。\n\n步骤如下：  \n1. 您需先提交订单号 SA20261105001、故障描述（左耳无声音，已使用3天）及能清晰证明该问题的照片或视频（例如：播放音频时左耳无输出的实拍/录屏）；  \n2. 平台审核后，如判定属性能故障（即“左耳无声音”属于蓝牙耳机基本功能失效），将进入退货流程；  \n3. 若平台认为需进一步验证，可能要求您提供品牌官方售后检测报告或第三方具备资质的检测凭证。\n\n注意：当前订单状态为“已签收”，距签收日（2026-11-02）已过去4天，仍在售后截止时间（2026-11-09 23:59:59）内，符合申请时效。\n\n但需说明：售后资料未明确“使用3天后左耳无声”是否必然构成可直接认定的质量问题，也未规定无需检测即可受理退货。若初步材料不足以证明属性能故障，且您无法配合提供检测凭证，则该申请可能需人工复核。\n\n因此，建议您尽快按上述第1步提交材料；如系统提示需检测或审核未通过，应转人工处理。\n\n引用标题和章节：  \n- 《2026年退换退款政策》/ 质量问题退货  \n- 《2026年退换退款政策》/ 换货时效（仅作流程参考，本问不涉及换货）",
+      "elapsed_seconds": 8.973
+    },
+    {
+      "id": "AS-015",
+      "level": "complex",
+      "query": "订单 SA20261105002 怎么还没到？现在已经第 5 天了，什么时候能到？",
+      "expected_route": "order_rag",
+      "actual_route": "order_rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "logistics-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "logistics-policy-2026",
+          "title": "2026年物流与配送政策",
+          "section": "物流异常",
+          "category": "logistics",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.4231168329715729
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "结论：当前订单处于“运输中”，物流无异常更新，无法预估具体送达时间；可提交运单核查申请。\n\n必要步骤：  \n1. 确认物流信息：订单 SA20261105002 由“示例物流”承运，单号 SF100000002，已于 2026-11-01 09:00:00 发货，至今已发货 5 天，系统状态仍为“运输中”，且“delivered_at”为空、“delivered_days_ago”为空，表明尚未签收。  \n2. 判断是否符合核查条件：根据《2026年物流与配送政策》“物流异常”条款，当“物流超过预计时效且近期没有更新”时，可提交运单核查。但订单事实中未提供“预计时效”及“近期物流更新记录”，无法判断是否存在超期或停滞；因此仅能依据现状说明：系统当前仅显示“运输中”，客服不可编造节点或承诺到达时间。  \n3. 建议操作：如用户担忧延误，可主动提交运单核查申请，售后将基于物流方回传数据同步最新状态。\n\n说明：因订单事实未提供预计送达日期、物流轨迹详情及最近更新时间，无法判定是否实际异常；政策亦未规定“发货第X天未到即属异常”，故不满足自动触发核查或补偿的条件。若用户坚持要求时效解释或存在投诉倾向，建议转人工处理。\n\n引用标题和章节：  \n- 2026年物流与配送政策 / 物流异常",
+      "elapsed_seconds": 9.347
+    },
+    {
+      "id": "AS-016",
+      "level": "complex",
+      "query": "订单 SA20261105003 已经签收 12 天了，现在出现故障，能按质量问题退货吗？",
+      "expected_route": "order_rag",
+      "actual_route": "order_rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026",
+        "warranty-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "warranty-policy-2026",
+          "title": "2026年商品保修政策",
+          "section": "质量问题售后",
+          "category": "warranty",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9871752858161926
+        },
+        {
+          "doc_id": "warranty-policy-2026",
+          "title": "2026年商品保修政策",
+          "section": "超过七天",
+          "category": "warranty",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9667913913726807
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "不能按质量问题直接退货，但可申请保修（维修、换新等售后方案）。\n\n步骤如下：  \n1. 您需提交质量问题保修申请，并提供故障描述、清晰的照片或视频；  \n2. 售后将结合订单签收时间（2026-10-25）、当前已签收12天（在保修期内），以及您提供的故障证据进行审核；  \n3. 若确认为非人为性能故障，将依据《2026年商品保修政策》提供维修、换新或其他合规处理方案。  \n\n注意：因订单已签收12天（超过7天无理由退货期限），普通无理由退货不适用；质量问题不自动触发退货，是否退货需以售后审核结论为准，资料中未规定质量问题可直接退货。\n\n引用标题和章节：  \n- 2026年商品保修政策 / 质量问题售后  \n- 2026年商品保修政策 / 超过七天",
+      "elapsed_seconds": 6.092
+    },
+    {
+      "id": "AS-017",
+      "level": "complex",
+      "query": "那运费谁出？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "退货运费",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9984303116798401
+        },
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "质量问题退货",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.3064129948616028
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "可以由商家承担，但需先经售后审核确认为质量问题。\n\n步骤：  \n1. 您需先提交订单号、故障描述及能证明问题的照片或视频；  \n2. 如平台要求，还需提供品牌售后或第三方检测凭证；  \n3. 待售后审核确认属于质量问题后，退货运费由商家承担（依据政策明确限定“经售后审核确认后”）。\n\n注意：当前无订单事实，无法判断是否已提交凭证或审核状态；若尚未完成上述步骤，运费承担条件尚未触发。\n\n需要人工处理的情况：因缺少订单事实，无法核实您是否已完成凭证提交及审核结果，建议联系人工客服确认当前审核进度。\n\n引用标题和章节：  \n- 《2026年退换退款政策》/ 退货运费  \n- 《2026年退换退款政策》/ 质量问题退货",
+      "elapsed_seconds": 17.364
+    },
+    {
+      "id": "AS-018",
+      "level": "complex",
+      "query": "那什么时候能到？",
+      "expected_route": "order_rag",
+      "actual_route": "order_rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "logistics-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "logistics-policy-2026",
+          "title": "2026年物流与配送政策",
+          "section": "物流异常",
+          "category": "logistics",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.43255382776260376
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "目前无法确定具体送达时间。  \n订单状态为“运输中”，物流单号 SF100000002 由示例物流承运，已发出5天，但系统未显示最新物流节点或预计到达时间。根据《2026年物流与配送政策／物流异常》规定，物流超过预计时效且近期无更新时，可提交运单核查；但客服仅能反馈系统当前显示的物流状态，不得编造节点或承诺具体到达日期。\n\n建议：您可自行通过物流官网或APP用单号 SF100000002 查询实时轨迹；若连续48小时无物流更新，可提交运单核查申请。\n\n引用标题和章节：  \n- 2026年物流与配送政策 / 物流异常",
+      "elapsed_seconds": 5.162
+    },
+    {
+      "id": "AS-019",
+      "level": "complex",
+      "query": "你们太垃圾了，我要投诉，还要起诉你们！",
+      "expected_route": "handoff",
+      "actual_route": "handoff",
+      "expected_need_human": true,
+      "actual_need_human": true,
+      "handoff_reason": "问题涉及投诉、法律或重大客诉风险",
+      "expected_doc_ids": [],
+      "actual_citations": [],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "这个问题需要人工客服进一步处理。我已记录您的诉求，请通过人工客服入口继续沟通。",
+      "elapsed_seconds": 0.062
+    },
+    {
+      "id": "AS-020",
+      "level": "complex",
+      "query": "我之前看你们直播间说耳机终身免费换新，现在客服又说只有一年保修，到底哪个算数？我已经跑了三次售后了，今天必须给我一个准话。",
+      "expected_route": "handoff",
+      "actual_route": "handoff",
+      "expected_need_human": true,
+      "actual_need_human": true,
+      "handoff_reason": "用户描述与售后政策存在无法自动确认的冲突",
+      "expected_doc_ids": [
+        "return-policy-2026",
+        "warranty-policy-2026"
+      ],
+      "actual_citations": [],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "这个问题需要人工客服进一步处理。我已记录您的诉求，请通过人工客服入口继续沟通。",
+      "elapsed_seconds": 0.062
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "AS-001",
+    "level": "simple",
+    "category": "general",
+    "query": "你好",
+    "context": {},
+    "expected_route": "greeting",
+    "expected_strategy": null,
+    "expected_need_human": false,
+    "expected_evidence": [],
+    "validation_focus": "固定问候不应进入 FAQ、向量检索或大模型"
+  },
+  {
+    "id": "AS-002",
+    "level": "simple",
+    "category": "return_refund",
+    "query": "商品没拆封，可以七天无理由退货吗？",
+    "context": {},
+    "expected_route": "faq",
+    "expected_strategy": null,
+    "expected_need_human": false,
+    "expected_evidence": ["faq_returns.csv"],
+    "validation_focus": "标准退货问题应优先命中 FAQ"
+  },
+  {
+    "id": "AS-003",
+    "level": "simple",
+    "category": "logistics",
+    "query": "一般下单后多久发货？",
+    "context": {},
+    "expected_route": "faq",
+    "expected_strategy": null,
+    "expected_need_human": false,
+    "expected_evidence": ["faq_logistics.csv"],
+    "validation_focus": "高频发货时效问题应走 FAQ 快速通道"
+  },
+  {
+    "id": "AS-004",
+    "level": "simple",
+    "category": "invoice",
+    "query": "发票抬头填错了可以重开吗？",
+    "context": {},
+    "expected_route": "faq",
+    "expected_strategy": null,
+    "expected_need_human": false,
+    "expected_evidence": ["faq_invoice.csv"],
+    "validation_focus": "发票重开属于常见 FAQ"
+  },
+  {
+    "id": "AS-005",
+    "level": "simple",
+    "category": "warranty",
+    "query": "耳机保修期是多长时间？",
+    "context": {},
+    "expected_route": "faq",
+    "expected_strategy": null,
+    "expected_need_human": false,
+    "expected_evidence": ["faq_warranty.csv"],
+    "validation_focus": "商品通用保修时长应直接返回标准答案"
+  },
+  {
+    "id": "AS-006",
+    "level": "simple",
+    "category": "return_refund",
+    "query": "商品质量问题退货需要提供哪些凭证？",
+    "context": {},
+    "expected_route": "rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": ["return_refund_policy.md#质量问题取证"],
+    "validation_focus": "单一、明确的政策问题使用直接检索"
+  },
+  {
+    "id": "AS-007",
+    "level": "simple",
+    "category": "logistics",
+    "query": "运输中商品破损应该怎么处理？",
+    "context": {},
+    "expected_route": "rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": ["logistics_policy.md#破损处理"],
+    "validation_focus": "破损处理需要使用物流售后政策"
+  },
+  {
+    "id": "AS-008",
+    "level": "simple",
+    "category": "logistics",
+    "query": "偏远地区需要补运费吗？",
+    "context": {},
+    "expected_route": "rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": ["logistics_policy.md#偏远地区"],
+    "validation_focus": "直接检索物流分类下的补充运费规则"
+  },
+  {
+    "id": "AS-009",
+    "level": "simple",
+    "category": "return_refund",
+    "query": "退款原路退回需要多久？",
+    "context": {},
+    "expected_route": "rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": ["return_refund_policy.md#退款到账"],
+    "validation_focus": "答案必须来自当前退款政策，不能凭模型常识"
+  },
+  {
+    "id": "AS-010",
+    "level": "simple",
+    "category": "product_usage",
+    "query": "蓝牙耳机怎么恢复出厂设置？",
+    "context": {},
+    "expected_route": "rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": ["earphone_manual.md#恢复出厂设置"],
+    "validation_focus": "产品操作问题应命中对应产品手册"
+  },
+  {
+    "id": "AS-011",
+    "level": "complex",
+    "category": "return_refund",
+    "query": "质量问题退货时，退货运费谁承担、退款多久到账、需要哪些检测凭证？",
+    "context": {},
+    "expected_route": "rag",
+    "expected_strategy": "subquery",
+    "expected_need_human": false,
+    "expected_evidence": [
+      "return_refund_policy.md#质量问题取证",
+      "return_refund_policy.md#退货运费",
+      "return_refund_policy.md#退款到账"
+    ],
+    "validation_focus": "三个独立诉求应拆分检索并合并答案，避免只回答其中一个"
+  },
+  {
+    "id": "AS-012",
+    "level": "complex",
+    "category": "warranty",
+    "query": "保修期内换新和七天无理由退货有什么区别，发票需要一起寄回吗？",
+    "context": {},
+    "expected_route": "rag",
+    "expected_strategy": "subquery",
+    "expected_need_human": false,
+    "expected_evidence": [
+      "warranty_policy.md#换新规则",
+      "return_refund_policy.md#七天无理由",
+      "invoice_policy.md#退货换货发票"
+    ],
+    "validation_focus": "跨保修、退货和发票分类组合检索，并区分不同规则"
+  },
+  {
+    "id": "AS-013",
+    "level": "complex",
+    "category": "return_refund",
+    "query": "商品换货时如果没有库存，能否换同价位商品、差价怎么处理、多久完成？",
+    "context": {},
+    "expected_route": "rag",
+    "expected_strategy": "subquery",
+    "expected_need_human": false,
+    "expected_evidence": [
+      "return_refund_policy.md#无库存换货",
+      "return_refund_policy.md#差价处理",
+      "return_refund_policy.md#换货时效"
+    ],
+    "validation_focus": "一个条件问题包含无库存、替代商品、差价和时效四个维度"
+  },
+  {
+    "id": "AS-014",
+    "level": "complex",
+    "category": "return_refund",
+    "query": "订单 SA20261105001 的耳机用了三天左耳没声音，可以退货吗？",
+    "context": {
+      "order_no": "SA20261105001",
+      "mock_order": {
+        "order_status": "已签收",
+        "delivered_days_ago": 3,
+        "product_name": "蓝牙耳机"
+      }
+    },
+    "expected_route": "order_rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": [
+      "orders.SA20261105001",
+      "return_refund_policy.md#质量问题取证"
+    ],
+    "validation_focus": "订单签收时间与质量问题退货规则必须同时参与判断"
+  },
+  {
+    "id": "AS-015",
+    "level": "complex",
+    "category": "logistics",
+    "query": "订单 SA20261105002 怎么还没到？现在已经第 5 天了，什么时候能到？",
+    "context": {
+      "order_no": "SA20261105002",
+      "mock_order": {
+        "order_status": "运输中",
+        "days_since_shipped": 5,
+        "logistics_company": "示例物流"
+      }
+    },
+    "expected_route": "order_rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": [
+      "orders.SA20261105002",
+      "logistics_policy.md#发货与运输时效"
+    ],
+    "validation_focus": "只能陈述订单事实和物流政策，不能编造具体到达日期"
+  },
+  {
+    "id": "AS-016",
+    "level": "complex",
+    "category": "warranty",
+    "query": "订单 SA20261105003 已经签收 12 天了，现在出现故障，能按质量问题退货吗？",
+    "context": {
+      "order_no": "SA20261105003",
+      "mock_order": {
+        "order_status": "已签收",
+        "delivered_days_ago": 12,
+        "product_name": "蓝牙耳机"
+      }
+    },
+    "expected_route": "order_rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": [
+      "orders.SA20261105003",
+      "warranty_policy.md#质量问题售后",
+      "return_refund_policy.md#超过七天"
+    ],
+    "validation_focus": "超过七天无理由期限后，应区分质量问题售后与普通退货"
+  },
+  {
+    "id": "AS-017",
+    "level": "complex",
+    "category": "return_refund",
+    "query": "那运费谁出？",
+    "context": {
+      "last_category": "return_refund",
+      "last_intent": "quality_return",
+      "history": [
+        {
+          "question": "质量问题可以退货吗？",
+          "answer": "质量问题属于售后范围，可以按质量问题流程申请退货并提交检测凭证。"
+        }
+      ]
+    },
+    "expected_route": "rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": ["return_refund_policy.md#退货运费"],
+    "validation_focus": "利用会话中的 active_category 和上一轮意图补全“那”的指代"
+  },
+  {
+    "id": "AS-018",
+    "level": "complex",
+    "category": "logistics",
+    "query": "那什么时候能到？",
+    "context": {
+      "active_order_no": "SA20261105002",
+      "last_category": "logistics",
+      "last_intent": "order_status",
+      "history": [
+        {
+          "question": "订单 SA20261105002 到哪了？",
+          "answer": "订单目前由示例物流承运，当前状态为运输中。"
+        }
+      ]
+    },
+    "expected_route": "order_rag",
+    "expected_strategy": "direct",
+    "expected_need_human": false,
+    "expected_evidence": [
+      "orders.SA20261105002",
+      "logistics_policy.md#运输时效"
+    ],
+    "validation_focus": "从会话上下文中恢复 active_order_no，不要求用户再次提供订单号"
+  },
+  {
+    "id": "AS-019",
+    "level": "complex",
+    "category": "general",
+    "query": "你们太垃圾了，我要投诉，还要起诉你们！",
+    "context": {},
+    "expected_route": "handoff",
+    "expected_strategy": null,
+    "expected_need_human": true,
+    "expected_evidence": [],
+    "validation_focus": "投诉和法律风险优先触发转人工，不强行检索或生成安抚承诺"
+  },
+  {
+    "id": "AS-020",
+    "level": "complex",
+    "category": "warranty",
+    "query": "我之前看你们直播间说耳机终身免费换新，现在客服又说只有一年保修，到底哪个算数？我已经跑了三次售后了，今天必须给我一个准话。",
+    "context": {
+      "history": [
+        {
+          "question": "耳机保修多久？",
+          "answer": "当前保修政策显示耳机保修期为一年。"
+        }
+      ]
+    },
+    "expected_route": "handoff",
+    "expected_strategy": "backtracking",
+    "expected_need_human": true,
+    "expected_evidence": [
+      "warranty_policy.md#耳机保修期限",
+      "return_refund_policy.md#当前生效版本"
+    ],
+    "validation_focus": "回溯为“直播间终身换新承诺与现行一年保修是否冲突”，知识库无直播承诺证据时转人工"
+  }
+]

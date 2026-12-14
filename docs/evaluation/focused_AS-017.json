@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "case_count": 1,
+    "route_pass_rate": 1.0,
+    "answer_present_rate": 1.0,
+    "citation_pass_rate": 1.0,
+    "handoff_pass_rate": 1.0,
+    "total_elapsed_seconds": 17.364
+  },
+  "cases": [
+    {
+      "id": "AS-017",
+      "level": "complex",
+      "query": "那运费谁出？",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "expected_need_human": false,
+      "actual_need_human": false,
+      "handoff_reason": null,
+      "expected_doc_ids": [
+        "return-policy-2026"
+      ],
+      "actual_citations": [
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "退货运费",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.9984303116798401
+        },
+        {
+          "doc_id": "return-policy-2026",
+          "title": "2026年退换退款政策",
+          "section": "质量问题退货",
+          "category": "return_refund",
+          "version": "2026.1",
+          "page_no": null,
+          "score": 0.3064129948616028
+        }
+      ],
+      "checks": {
+        "route": true,
+        "answer_present": true,
+        "citation": true,
+        "handoff": true
+      },
+      "answer": "可以由商家承担，但需先经售后审核确认为质量问题。\n\n步骤：  \n1. 您需先提交订单号、故障描述及能证明问题的照片或视频；  \n2. 如平台要求，还需提供品牌售后或第三方检测凭证；  \n3. 待售后审核确认属于质量问题后，退货运费由商家承担（依据政策明确限定“经售后审核确认后”）。\n\n注意：当前无订单事实，无法判断是否已提交凭证或审核状态；若尚未完成上述步骤，运费承担条件尚未触发。\n\n需要人工处理的情况：因缺少订单事实，无法核实您是否已完成凭证提交及审核结果，建议联系人工客服确认当前审核进度。\n\n引用标题和章节：  \n- 《2026年退换退款政策》/ 退货运费  \n- 《2026年退换退款政策》/ 质量问题退货",
+      "elapsed_seconds": 17.364
+    }
+  ]
+}
